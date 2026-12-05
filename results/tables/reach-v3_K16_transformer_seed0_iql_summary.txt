@@ -1,0 +1,61 @@
+variant                 B strategy          | gt reward (low/medium/high) | same users, population policy | success | gain vs population | n users
+ref_scripted_expert    -1                   |   0.804 /   0.667 /   0.153 |   0.218 /   0.126 /   0.020 | 1.00 |  +0.586 /  +0.541 /  +0.133 | 20/20/20
+ref_random             -1                   |  -1.567 /  -1.471 /  -0.092 |   0.218 /   0.126 /   0.020 | 0.00 |  -1.785 /  -1.597 /  -0.112 | 20/20/20
+env_reward             -1                   |   0.646 /   0.485 /   0.265 |   0.218 /   0.126 /   0.020 | 1.00 |  +0.427 /  +0.359 /  +0.245 | 20/20/20
+population              0                   |   0.218 /   0.126 /   0.020 |   0.218 /   0.126 /   0.020 | 0.70 |  +0.000 /  +0.000 /  +0.000 | 20/20/20
+prefmmt_pooled          0                   |   0.621 /   0.543 /   0.021 |   0.218 /   0.126 /   0.020 | 0.80 |  +0.403 /  +0.418 /  +0.001 | 20/20/20
+ours                   20 random            |   0.579 /   0.265 /   0.150 |   0.226 /   0.188 /  -0.052 | 0.75 |  +0.353 /  +0.077 /  +0.202 | 5/5/5
+ours                  100 random            |   0.572 /   0.521 /   0.969 |   0.191 /   0.126 /   0.081 | 0.77 |  +0.381 /  +0.394 /  +0.887 | 10/10/10
+oracle                 -1                   |   0.607 /   0.391 /   0.513 |   0.226 /   0.188 /  -0.052 | 0.91 |  +0.382 /  +0.202 /  +0.564 | 5/5/5
+
+paired difference ours - baseline on the SAME users (mean +/- s.e. over users, wins)
+ours B=20 random
+  low     vs population           +0.353 +/- 0.144   wins 4/5
+  low     vs prefmmt_pooled       +0.029 +/- 0.095   wins 2/5
+  low     vs env_reward           +0.104 +/- 0.106   wins 2/5
+  low     vs ref_scripted_expert  -0.193 +/- 0.132   wins 1/5
+  low     vs oracle               -0.028 +/- 0.164   wins 2/5
+  medium  vs population           +0.077 +/- 0.060   wins 4/5
+  medium  vs prefmmt_pooled       -0.232 +/- 0.059   wins 0/5
+  medium  vs env_reward           -0.185 +/- 0.058   wins 0/5
+  medium  vs ref_scripted_expert  -0.388 +/- 0.084   wins 0/5
+  medium  vs oracle               -0.126 +/- 0.113   wins 2/5
+  high    vs population           +0.202 +/- 0.226   wins 3/5
+  high    vs prefmmt_pooled       +0.216 +/- 0.265   wins 3/5
+  high    vs env_reward           -0.200 +/- 0.201   wins 1/5
+  high    vs ref_scripted_expert  -0.120 +/- 0.218   wins 2/5
+  high    vs oracle               -0.362 +/- 0.228   wins 1/5
+  ALL     vs population           +0.211 +/- 0.090   wins 11/15
+  ALL     vs prefmmt_pooled       +0.004 +/- 0.102   wins 5/15
+  ALL     vs env_reward           -0.094 +/- 0.082   wins 3/15
+  ALL     vs ref_scripted_expert  -0.234 +/- 0.088   wins 3/15
+  ALL     vs oracle               -0.172 +/- 0.101   wins 5/15
+ours B=100 random
+  low     vs population           +0.381 +/- 0.085   wins 9/10
+  low     vs prefmmt_pooled       -0.019 +/- 0.060   wins 4/10
+  low     vs env_reward           +0.008 +/- 0.049   wins 4/10
+  low     vs ref_scripted_expert  -0.197 +/- 0.067   wins 1/10
+  low     vs oracle               -0.101 +/- 0.154   wins 2/5
+  medium  vs population           +0.394 +/- 0.088   wins 10/10
+  medium  vs prefmmt_pooled       +0.002 +/- 0.076   wins 5/10
+  medium  vs env_reward           +0.009 +/- 0.088   wins 6/10
+  medium  vs ref_scripted_expert  -0.154 +/- 0.104   wins 4/10
+  medium  vs oracle               +0.153 +/- 0.062   wins 5/5
+  high    vs population           +0.887 +/- 0.603   wins 6/10
+  high    vs prefmmt_pooled       +0.984 +/- 0.673   wins 7/10
+  high    vs env_reward           +0.682 +/- 0.733   wins 2/10
+  high    vs ref_scripted_expert  +0.831 +/- 0.719   wins 6/10
+  high    vs oracle               -0.575 +/- 0.141   wins 0/5
+  ALL     vs population           +0.554 +/- 0.203   wins 25/30
+  ALL     vs prefmmt_pooled       +0.322 +/- 0.235   wins 16/30
+  ALL     vs env_reward           +0.233 +/- 0.245   wins 12/30
+  ALL     vs ref_scripted_expert  +0.160 +/- 0.251   wins 11/30
+  ALL     vs oracle               -0.175 +/- 0.105   wins 7/15
+
+exploitation check: reward the policy was trained on (learned, same scale as the true reward) vs its TRUE reward
+  gap = learned - true;  corr = window-level correlation on the policy's own rollouts
+  variant             B strategy group    learned     true     gap +/- s.e.   corr  n
+  ours              100 random   low        0.819    0.637   +0.181 +/- 0.172   0.53  5
+  ours              100 random   medium     1.352    0.498   +0.854 +/- 0.530   0.26  5
+  ours              100 random   high       1.981    2.000   -0.020 +/- 0.579   0.34  5
+  ours              100 random   ALL        1.384    1.045   +0.339 +/- 0.267   0.37  15

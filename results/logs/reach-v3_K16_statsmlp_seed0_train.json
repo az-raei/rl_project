@@ -1,0 +1,129 @@
+{
+  "run_id": "reach-v3_K16_statsmlp_seed0",
+  "best_val_acc": 0.8088599999999999,
+  "history": [
+    {
+      "step": 1000,
+      "train_loss": 0.4372652423083782,
+      "val_acc": 0.80292,
+      "val_ceiling": 0.8086441375384118,
+      "val_spearman": 0.9799920733095533
+    },
+    {
+      "step": 2000,
+      "train_loss": 0.39954059407114983,
+      "val_acc": 0.8070099999999999,
+      "val_ceiling": 0.8086441375384118,
+      "val_spearman": 0.9912921660987205
+    },
+    {
+      "step": 3000,
+      "train_loss": 0.39539025437831876,
+      "val_acc": 0.80801,
+      "val_ceiling": 0.8086441375384118,
+      "val_spearman": 0.9946483206116287
+    },
+    {
+      "step": 4000,
+      "train_loss": 0.3935089801251888,
+      "val_acc": 0.8088599999999999,
+      "val_ceiling": 0.8086441375384118,
+      "val_spearman": 0.9958465567049061
+    }
+  ],
+  "cfg": {
+    "seed": 0,
+    "tasks": [
+      "reach-v3",
+      "pick-place-v3"
+    ],
+    "paths": {
+      "raw": "data/raw",
+      "trajectories": "data/trajectories",
+      "pairs": "data/pairs",
+      "users": "data/users",
+      "checkpoints": "checkpoints",
+      "results": "results"
+    },
+    "segments": {
+      "length": 25,
+      "stride": 5,
+      "split": {
+        "train": 0.7,
+        "val": 0.1,
+        "test": 0.2
+      },
+      "max_per_behavior": 1000
+    },
+    "pairs": {
+      "per_split": {
+        "train": 20000,
+        "val": 2000,
+        "test": 5000
+      },
+      "allow_same_episode": false
+    },
+    "features": {
+      "hand_slice": [
+        0,
+        3
+      ],
+      "distance_eps": 0.001
+    },
+    "users": {
+      "temperature": 0.5,
+      "num_train": 50,
+      "num_test_per_level": 20,
+      "centroid": [
+        1.0,
+        -1.0,
+        -0.5,
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "train_spread": 0.25,
+      "unseen_proposal": {
+        "a_range": [
+          0.0,
+          5.0
+        ],
+        "noise": 1.0
+      },
+      "heterogeneity": {
+        "thresholds": "train",
+        "low_quantile": 0.9,
+        "num_candidates": 6000,
+        "num_reference_segments": 1000
+      }
+    },
+    "model": {
+      "encoder": "ours",
+      "K": 16,
+      "d_model": 128,
+      "temporal": "transformer",
+      "n_layers": 2,
+      "n_heads": 4,
+      "dropout": 0.1,
+      "stats_hidden": 128,
+      "max_len": 128,
+      "prefmmt": {
+        "n_intra": 3,
+        "n_inter": 3
+      }
+    },
+    "train": {
+      "device": "auto",
+      "batch_size": 256,
+      "steps": 4000,
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "grad_clip": 1.0,
+      "eval_every": 1000,
+      "early_stop_patience": 3,
+      "min_delta": 0.001,
+      "pooled": false,
+      "tag": ""
+    }
+  }
+}

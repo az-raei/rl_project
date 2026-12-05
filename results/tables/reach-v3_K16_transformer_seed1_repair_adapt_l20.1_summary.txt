@@ -1,0 +1,29 @@
+[reach-v3] model reach-v3_K16_transformer_seed1_repair.pt (ours-transformer-K16) | pool=20000 test pairs=5000 | seeds=5 l2=0.1
+[reach-v3] acc_true | strategy=random (mean over users and seeds) budgets:      0      5     10     20     50    100
+[reach-v3]   low     population                  0.862      -      -      -      -      -
+[reach-v3]   low     ours_zero_prior                 -  0.805  0.839  0.860  0.874  0.888
+[reach-v3]   low     ours_pop_prior                  -  0.809  0.840  0.860  0.874  0.887
+[reach-v3]   low     psi_oracle                      -  0.780  0.840  0.881  0.901  0.932
+[reach-v3]   medium  population                  0.802      -      -      -      -      -
+[reach-v3]   medium  ours_zero_prior                 -  0.775  0.821  0.853  0.878  0.892
+[reach-v3]   medium  ours_pop_prior                  -  0.778  0.822  0.853  0.878  0.892
+[reach-v3]   medium  psi_oracle                      -  0.774  0.816  0.854  0.902  0.931
+[reach-v3]   high    population                  0.516      -      -      -      -      -
+[reach-v3]   high    ours_zero_prior                 -  0.682  0.755  0.807  0.839  0.856
+[reach-v3]   high    ours_pop_prior                  -  0.682  0.755  0.807  0.839  0.855
+[reach-v3]   high    psi_oracle                      -  0.711  0.796  0.843  0.900  0.928
+[reach-v3] spearman | strategy=random (mean over users and seeds) budgets:      0      5     10     20     50    100
+[reach-v3]   low     population                  0.868      -      -      -      -      -
+[reach-v3]   low     ours_zero_prior                 -  0.743  0.826  0.859  0.885  0.905
+[reach-v3]   low     ours_pop_prior                  -  0.751  0.828  0.859  0.885  0.905
+[reach-v3]   low     psi_oracle                      -  0.690  0.825  0.890  0.922  0.962
+[reach-v3]   medium  population                  0.777      -      -      -      -      -
+[reach-v3]   medium  ours_zero_prior                 -  0.688  0.796  0.862  0.899  0.917
+[reach-v3]   medium  ours_pop_prior                  -  0.693  0.797  0.862  0.899  0.917
+[reach-v3]   medium  psi_oracle                      -  0.681  0.774  0.856  0.934  0.965
+[reach-v3]   high    population                  0.046      -      -      -      -      -
+[reach-v3]   high    ours_zero_prior                 -  0.474  0.659  0.774  0.832  0.859
+[reach-v3]   high    ours_pop_prior                  -  0.476  0.660  0.774  0.832  0.859
+[reach-v3]   high    psi_oracle                      -  0.542  0.730  0.834  0.925  0.959
+[reach-v3] mean label-noise ceiling on test pairs: 0.814  (acc_noisy is bounded by it)
+[reach-v3] wrote results\tables\reach-v3_K16_transformer_seed1_repair_adapt_l20.1.csv

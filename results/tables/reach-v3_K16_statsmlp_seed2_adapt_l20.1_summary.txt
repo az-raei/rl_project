@@ -1,0 +1,29 @@
+[reach-v3] model reach-v3_K16_statsmlp_seed2.pt (statsmlp-K16) | pool=20000 test pairs=5000 | seeds=5 l2=0.1
+[reach-v3] acc_true | strategy=random (mean over users and seeds) budgets:      0      5     10     20     50    100
+[reach-v3]   low     population                  0.909      -      -      -      -      -
+[reach-v3]   low     ours_zero_prior                 -  0.832  0.852  0.882  0.921  0.938
+[reach-v3]   low     ours_pop_prior                  -  0.837  0.854  0.883  0.921  0.938
+[reach-v3]   low     psi_oracle                      -  0.789  0.820  0.859  0.906  0.932
+[reach-v3]   medium  population                  0.827      -      -      -      -      -
+[reach-v3]   medium  ours_zero_prior                 -  0.796  0.829  0.873  0.912  0.929
+[reach-v3]   medium  ours_pop_prior                  -  0.804  0.831  0.874  0.912  0.929
+[reach-v3]   medium  psi_oracle                      -  0.778  0.813  0.852  0.903  0.927
+[reach-v3]   high    population                  0.524      -      -      -      -      -
+[reach-v3]   high    ours_zero_prior                 -  0.728  0.809  0.861  0.902  0.925
+[reach-v3]   high    ours_pop_prior                  -  0.727  0.809  0.861  0.902  0.924
+[reach-v3]   high    psi_oracle                      -  0.728  0.804  0.863  0.902  0.930
+[reach-v3] spearman | strategy=random (mean over users and seeds) budgets:      0      5     10     20     50    100
+[reach-v3]   low     population                  0.936      -      -      -      -      -
+[reach-v3]   low     ours_zero_prior                 -  0.788  0.836  0.888  0.947  0.968
+[reach-v3]   low     ours_pop_prior                  -  0.796  0.839  0.889  0.947  0.968
+[reach-v3]   low     psi_oracle                      -  0.716  0.785  0.854  0.933  0.963
+[reach-v3]   medium  population                  0.815      -      -      -      -      -
+[reach-v3]   medium  ours_zero_prior                 -  0.728  0.802  0.886  0.942  0.960
+[reach-v3]   medium  ours_pop_prior                  -  0.748  0.805  0.886  0.942  0.960
+[reach-v3]   medium  psi_oracle                      -  0.689  0.771  0.853  0.932  0.960
+[reach-v3]   high    population                  0.072      -      -      -      -      -
+[reach-v3]   high    ours_zero_prior                 -  0.582  0.764  0.866  0.929  0.956
+[reach-v3]   high    ours_pop_prior                  -  0.579  0.764  0.866  0.929  0.956
+[reach-v3]   high    psi_oracle                      -  0.587  0.759  0.871  0.932  0.963
+[reach-v3] mean label-noise ceiling on test pairs: 0.814  (acc_noisy is bounded by it)
+[reach-v3] wrote results\tables\reach-v3_K16_statsmlp_seed2_adapt_l20.1.csv

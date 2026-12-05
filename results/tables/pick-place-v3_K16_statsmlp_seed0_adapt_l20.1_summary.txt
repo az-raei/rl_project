@@ -1,0 +1,29 @@
+[pick-place-v3] model pick-place-v3_K16_statsmlp_seed0.pt (statsmlp-K16) | pool=20000 test pairs=5000 | seeds=5 l2=0.1
+[pick-place-v3] acc_true | strategy=random (mean over users and seeds) budgets:      0      5     10     20     50    100
+[pick-place-v3]   low     population                  0.882      -      -      -      -      -
+[pick-place-v3]   low     ours_zero_prior                 -  0.738  0.790  0.838  0.905  0.921
+[pick-place-v3]   low     ours_pop_prior                  -  0.747  0.793  0.839  0.905  0.921
+[pick-place-v3]   low     psi_oracle                      -  0.681  0.757  0.816  0.898  0.916
+[pick-place-v3]   medium  population                  0.757      -      -      -      -      -
+[pick-place-v3]   medium  ours_zero_prior                 -  0.776  0.819  0.858  0.905  0.931
+[pick-place-v3]   medium  ours_pop_prior                  -  0.781  0.820  0.858  0.905  0.931
+[pick-place-v3]   medium  psi_oracle                      -  0.740  0.800  0.834  0.900  0.928
+[pick-place-v3]   high    population                  0.579      -      -      -      -      -
+[pick-place-v3]   high    ours_zero_prior                 -  0.697  0.779  0.851  0.905  0.926
+[pick-place-v3]   high    ours_pop_prior                  -  0.697  0.779  0.851  0.904  0.925
+[pick-place-v3]   high    psi_oracle                      -  0.699  0.767  0.835  0.898  0.925
+[pick-place-v3] spearman | strategy=random (mean over users and seeds) budgets:      0      5     10     20     50    100
+[pick-place-v3]   low     population                  0.902      -      -      -      -      -
+[pick-place-v3]   low     ours_zero_prior                 -  0.602  0.728  0.826  0.933  0.951
+[pick-place-v3]   low     ours_pop_prior                  -  0.620  0.734  0.827  0.932  0.951
+[pick-place-v3]   low     psi_oracle                      -  0.474  0.663  0.786  0.924  0.947
+[pick-place-v3]   medium  population                  0.693      -      -      -      -      -
+[pick-place-v3]   medium  ours_zero_prior                 -  0.696  0.788  0.868  0.936  0.965
+[pick-place-v3]   medium  ours_pop_prior                  -  0.707  0.790  0.868  0.936  0.965
+[pick-place-v3]   medium  psi_oracle                      -  0.618  0.750  0.825  0.929  0.964
+[pick-place-v3]   high    population                  0.233      -      -      -      -      -
+[pick-place-v3]   high    ours_zero_prior                 -  0.506  0.699  0.849  0.934  0.956
+[pick-place-v3]   high    ours_pop_prior                  -  0.509  0.700  0.849  0.934  0.956
+[pick-place-v3]   high    psi_oracle                      -  0.517  0.675  0.817  0.926  0.955
+[pick-place-v3] mean label-noise ceiling on test pairs: 0.791  (acc_noisy is bounded by it)
+[pick-place-v3] wrote results\tables\pick-place-v3_K16_statsmlp_seed0_adapt_l20.1.csv
